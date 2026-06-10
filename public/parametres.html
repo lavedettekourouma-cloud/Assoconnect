@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres - AssoConnect</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- BARRE LATÉRALE -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-users"></i>
+                <span>AssoConnect</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i> Tableau de bord</a></li>
+                <li><a href="membres.html"><i class="fa-solid fa-user-group"></i> Membres</a></li>
+                <li><a href="cotisations.html"><i class="fa-solid fa-hand-holding-dollar"></i> Cotisations</a></li>
+                <li><a href="finances.html"><i class="fa-solid fa-wallet"></i> Finances</a></li>
+                <li><a href="evenements.html"><i class="fa-solid fa-calendar-days"></i> Événements</a></li>
+                <li><a href="reunions.html"><i class="fa-solid fa-handshake"></i> Réunions</a></li>
+                <li><a href="documents.html"><i class="fa-solid fa-folder-open"></i> Documents</a></li>
+                <li><a href="messagerie.html"><i class="fa-solid fa-comments"></i> Messagerie</a></li>
+                <li><a href="apropos.html"><i class="fa-solid fa-circle-info"></i> À propos</a></li>
+                <li><a href="parametres.html" class="active" style="margin-top: 2rem;"><i class="fa-solid fa-gear"></i> Paramètres</a></li>
+                <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+            </ul>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <div class="header-user">
+                    <div class="user-profile">
+                        <div class="user-avatar" id="headerAvatar">AD</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;" id="headerName">Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <h1 class="page-title">Paramètres</h1>
+
+                <div class="tabs-container">
+                    <!-- En-tête des onglets -->
+                    <div class="tabs-header">
+                        <button type="button" class="tab-btn active" data-tab="profil"><i class="fa-solid fa-user"></i> Mon Profil</button>
+                        <button type="button" class="tab-btn" data-tab="association"><i class="fa-solid fa-building"></i> L'Association</button>
+                        <button type="button" class="tab-btn" data-tab="securite"><i class="fa-solid fa-shield-halved"></i> Sécurité</button>
+                    </div>
+
+                    <!-- Contenu : Mon Profil -->
+                    <div class="tab-content active" id="tab-profil">
+                        <h2 class="settings-section-title">Informations Personnelles</h2>
+                        <form id="formProfil">
+                            <div class="avatar-upload-container">
+                                <div class="avatar-preview" id="profileAvatar">AD</div>
+                                <div>
+                                    <p style="margin-bottom: 0.5rem; font-weight: 600;">Photo de profil</p>
+                                    <button type="button" class="btn-secondary" onclick="alert('Fonctionnalité d\'upload d\'avatar à venir')">Changer la photo</button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="profNom">Nom complet</label>
+                                    <input type="text" id="profNom" class="form-control" value="Admin" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profEmail">Adresse e-mail</label>
+                                    <input type="email" id="profEmail" class="form-control" value="admin@exemple.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profTelephone">Téléphone</label>
+                                    <input type="tel" id="profTelephone" class="form-control" value="+224 600 000 000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profRole">Rôle dans l'association</label>
+                                    <input type="text" id="profRole" class="form-control" value="Président" disabled style="background-color: #E5E7EB;">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: auto; margin-top: 1.5rem;"><i class="fa-solid fa-save"></i> Enregistrer les modifications</button>
+                        </form>
+                    </div>
+
+                    <!-- Contenu : L'Association -->
+                    <div class="tab-content" id="tab-association">
+                        <h2 class="settings-section-title">Configuration Globale</h2>
+                        <form id="formAssociation">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="assoNom">Nom de l'Association</label>
+                                    <input type="text" id="assoNom" class="form-control" value="AssoConnect Guinée" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="assoDevise">Devise ou Slogan</label>
+                                    <input type="text" id="assoDevise" class="form-control" value="Ensemble, bâtissons l'avenir">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="assoAdresse">Adresse du Siège</label>
+                                    <input type="text" id="assoAdresse" class="form-control" value="Quartier Kaloum, Conakry">
+                                </div>
+                                <div class="form-group">
+                                    <label for="assoEmail">Email de contact</label>
+                                    <input type="email" id="assoEmail" class="form-control" value="contact@assoconnect.gn">
+                                </div>
+                                <div class="form-group">
+                                    <label for="assoDateCreation">Année de création</label>
+                                    <input type="number" id="assoDateCreation" class="form-control" value="2015">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: auto; margin-top: 1.5rem;"><i class="fa-solid fa-save"></i> Sauvegarder la configuration</button>
+                        </form>
+                    </div>
+
+                    <!-- Contenu : Sécurité -->
+                    <div class="tab-content" id="tab-securite">
+                        <h2 class="settings-section-title">Changer le mot de passe</h2>
+                        <form id="formSecurite">
+                            <div class="form-group" style="max-width: 400px;">
+                                <label for="secAncien">Mot de passe actuel</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="secAncien" class="form-control" required>
+                                    <i class="fa-solid fa-eye toggle-password"></i>
+                                </div>
+                            </div>
+                            <div class="form-group" style="max-width: 400px; margin-top: 1.5rem;">
+                                <label for="secNouveau">Nouveau mot de passe</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="secNouveau" class="form-control" required>
+                                    <i class="fa-solid fa-eye toggle-password"></i>
+                                </div>
+                            </div>
+                            <div class="form-group" style="max-width: 400px;">
+                                <label for="secConfirmer">Confirmer le nouveau mot de passe</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="secConfirmer" class="form-control" required>
+                                    <i class="fa-solid fa-eye toggle-password"></i>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: auto; margin-top: 1.5rem; background-color: var(--danger-color);"><i class="fa-solid fa-lock"></i> Mettre à jour le mot de passe</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/parametres.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - AssoConnect</title>
+    <!-- On lie le style existant -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <!-- En-tête du formulaire -->
+            <div class="auth-header">
+                <i class="fa-solid fa-user-plus"></i>
+                <h1>Rejoignez l'Association</h1>
+                <p>Remplissez le formulaire ci-dessous pour devenir membre.</p>
+            </div>
+
+            <!-- Corps du formulaire -->
+            <div class="auth-body">
+                <form id="inscriptionForm">
+
+                    <div class="form-grid">
+                        <!-- Prénom -->
+                        <div class="form-group">
+                            <label for="prenom">Prénom</label>
+                            <input type="text" id="prenom" class="form-control" placeholder="Ex: Jean" required>
+                        </div>
+
+                        <!-- Nom -->
+                        <div class="form-group">
+                            <label for="nom">Nom</label>
+                            <input type="text" id="nom" class="form-control" placeholder="Ex: Dupont" required>
+                        </div>
+
+                        <!-- Sexe -->
+                        <div class="form-group full-width">
+                            <label for="sexe">Sexe</label>
+                            <select id="sexe" class="form-control" required>
+                                <option value="" disabled selected>Sélectionnez votre sexe</option>
+                                <option value="H">Homme</option>
+                                <option value="F">Femme</option>
+                            </select>
+                        </div>
+
+                        <!-- Contact (Téléphone) -->
+                        <div class="form-group">
+                            <label for="telephone">Numéro de téléphone</label>
+                            <input type="tel" id="telephone" class="form-control" placeholder="+224 620 00 00 00"
+                                required>
+                        </div>
+
+                        <!-- Email (Optionnel ou requis selon le choix) -->
+                        <div class="form-group">
+                            <label for="email">Adresse E-mail</label>
+                            <input type="email" id="email" class="form-control" placeholder="jean@exemple.com">
+                        </div>
+
+                        <!-- Mot de passe -->
+                        <div class="form-group">
+                            <label for="password">Mot de passe</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="password" class="form-control" placeholder="Votre mot de passe" required>
+                                <i class="fa-regular fa-eye" id="togglePassword"></i>
+                            </div>
+                        </div>
+
+                        <!-- Profession -->
+                        <div class="form-group full-width">
+                            <label for="profession">Profession</label>
+                            <input type="text" id="profession" class="form-control"
+                                placeholder="Ex: Ingénieur, Étudiant, Commerçant...">
+                        </div>
+
+                        <!-- Adresse -->
+                        <div class="form-group full-width">
+                            <label for="adresse">Adresse de résidence</label>
+                            <input type="text" id="adresse" class="form-control"
+                                placeholder="Ex: Quartier Kaloum, Conakry" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Soumettre l'inscription
+                    </button>
+
+                </form>
+
+                <div class="auth-footer">
+                    Vous êtes déjà membre ? <a href="login.html">Connectez-vous ici</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/inscription.js"></script>
+</body>
+
+</html>

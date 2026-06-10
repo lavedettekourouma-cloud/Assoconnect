@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - AssoConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- BARRE LATÉRALE -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-users"></i>
+                <span>AssoConnect</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i> Tableau de bord</a></li>
+                <li><a href="membres.html"><i class="fa-solid fa-user-group"></i> Membres</a></li>
+                <li><a href="cotisations.html"><i class="fa-solid fa-hand-holding-dollar"></i> Cotisations</a></li>
+                <li><a href="finances.html"><i class="fa-solid fa-wallet"></i> Finances</a></li>
+                <li><a href="evenements.html"><i class="fa-solid fa-calendar-days"></i> Événements</a></li>
+                <li><a href="reunions.html"><i class="fa-solid fa-handshake"></i> Réunions</a></li>
+                <li><a href="documents.html"><i class="fa-solid fa-folder-open"></i> Documents</a></li>
+                <li><a href="messagerie.html"><i class="fa-solid fa-comments"></i> Messagerie</a></li>
+                <li><a href="apropos.html" class="active"><i class="fa-solid fa-circle-info"></i> À propos</a></li>
+                <li><a href="parametres.html" style="margin-top: 2rem;"><i class="fa-solid fa-gear"></i> Paramètres</a></li>
+                <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+            </ul>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search"></div>
+                <div class="header-user">
+                    <div class="user-profile">
+                        <div class="user-avatar" id="headerAvatar">U</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;" id="headerName">Utilisateur</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="panel" style="max-width: 800px; margin: 0 auto; text-align: center; padding: 4rem 2rem;">
+                    <i class="fa-solid fa-users" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1.5rem;"></i>
+                    <h1 class="page-title" style="margin-bottom: 0.5rem;">AssoConnect</h1>
+                    <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">Version 1.0 Professionnelle</p>
+                    
+                    <div style="text-align: left; background: rgba(79, 70, 229, 0.05); padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 2rem; border: 1px solid rgba(79, 70, 229, 0.1);">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Notre Mission</h3>
+                        <p style="margin-bottom: 1rem; line-height: 1.6;">
+                            AssoConnect est une plateforme complète conçue pour simplifier et moderniser la gestion de votre association. 
+                            De la gestion des membres au suivi financier, en passant par l'organisation d'événements, 
+                            notre outil centralise tout ce dont vous avez besoin pour faire grandir votre communauté.
+                        </p>
+                        <p style="line-height: 1.6;">
+                            Grâce à des outils professionnels comme le tableau de bord dynamique, le mode sombre, et un système de permissions basé sur les rôles, 
+                            AssoConnect vous offre une expérience fluide et sécurisée.
+                        </p>
+                    </div>
+
+                    <div style="display: flex; justify-content: center; gap: 2rem; color: var(--text-muted);">
+                        <div>
+                            <i class="fa-solid fa-code" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--secondary-color);"></i>
+                            <p>Développé avec passion</p>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-shield-halved" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--warning-color);"></i>
+                            <p>Sécurisé et Privé</p>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-bolt" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--danger-color);"></i>
+                            <p>Rapide et Performant</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

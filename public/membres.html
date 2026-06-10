@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membres - Gestion Association</title>
+    <link rel="stylesheet" href="css/style.css?v=4">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+    <!-- SheetJS (Excel) et jsPDF (PDF) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<body>
+
+    <div class="app-container">
+        <!-- BARRE LATÉRALE (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-users"></i>
+                <span>AssoConnect</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i> Tableau de bord</a></li>
+                <li><a href="membres.html" class="active"><i class="fa-solid fa-user-group"></i> Membres</a></li>
+                <li><a href="cotisations.html"><i class="fa-solid fa-hand-holding-dollar"></i> Cotisations</a></li>
+                <li><a href="finances.html"><i class="fa-solid fa-wallet"></i> Finances</a></li>
+                <li><a href="evenements.html"><i class="fa-solid fa-calendar-days"></i> Événements</a></li>
+                <li><a href="reunions.html"><i class="fa-solid fa-handshake"></i> Réunions</a></li>
+                <li><a href="documents.html"><i class="fa-solid fa-folder-open"></i> Documents</a></li>
+                <li><a href="messagerie.html"><i class="fa-solid fa-comments"></i> Messagerie</a></li>
+                <li><a href="apropos.html"><i class="fa-solid fa-circle-info"></i> À propos</a></li>
+                <li><a href="parametres.html" style="margin-top: 2rem;"><i class="fa-solid fa-gear"></i> Paramètres</a></li>
+                <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+            </ul>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- EN-TÊTE (HEADER) -->
+            <header class="top-header">
+                <div class="header-search">
+                    <input type="text" placeholder="Rechercher partout...">
+                </div>
+                <div class="header-user">
+                    <div class="notification-bell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">Admin</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Président</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ZONE DE CONTENU -->
+            <div class="content-wrapper">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h1 class="page-title" style="margin-bottom: 0;">Gestion des Membres</h1>
+                    <button onclick="openAddModal()" class="btn-primary"
+                        style="width: auto; margin-top: 0; text-decoration: none; display: inline-block;">
+                        <i class="fa-solid fa-plus"></i> Ajouter un membre
+                    </button>
+                </div>
+
+                <!-- TABLEAU DES MEMBRES -->
+                <div class="table-container">
+                    <div class="table-header-actions">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-search"
+                                style="position: absolute; margin-left: 10px; margin-top: 10px; color: var(--text-muted);"></i>
+                            <input type="text" id="searchInput" placeholder="Rechercher par nom, email..."
+                                style="padding-left: 2rem;">
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <select id="filterSelect" class="form-control"
+                                style="width: 150px; padding: 0.6rem; border-color: #D1D5DB;">
+                                <option value="tous">Tous les statuts</option>
+                                <option value="actif">Actifs</option>
+                                <option value="inactif">Inactifs (Retard)</option>
+                            </select>
+                            <button onclick="exportToExcel()" class="btn-primary" style="background-color: #10B981; margin: 0; padding: 0.6rem 1rem; width: auto; box-shadow: none;"><i class="fa-solid fa-file-excel"></i> Excel</button>
+                            <button onclick="exportToPDF()" class="btn-primary" style="background-color: #EF4444; margin: 0; padding: 0.6rem 1rem; width: auto; box-shadow: none;"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                        </div>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Membre</th>
+                                <th>Contact</th>
+                                <th>Profession</th>
+                                <th>Sexe</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+                            <!-- Le contenu sera injecté ici par JavaScript -->
+                        </tbody>
+                    </table>
+
+                    <!-- Pagination -->
+                    <div
+                        style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E5E7EB;">
+                        <span id="totalMembersText" style="font-size: 0.875rem; color: var(--text-muted);">Affichage de
+                            1 à 4 sur 128 membres</span>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button id="prevBtn" class="btn-primary"
+                                style="background-color: white; color: var(--text-main); border: 1px solid #D1D5DB; margin-top: 0; padding: 0.5rem 1rem; width: auto; box-shadow: none;">Précédent</button>
+                            <button id="nextBtn" class="btn-primary"
+                                style="background-color: white; color: var(--text-main); border: 1px solid #D1D5DB; margin-top: 0; padding: 0.5rem 1rem; width: auto; box-shadow: none;">Suivant</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL D'AJOUT DE MEMBRE -->
+    <div id="addMemberModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitleText"><i class="fa-solid fa-user-plus"></i> Nouveau Membre</h2>
+                <button class="close-btn" onclick="document.getElementById('addMemberModal').style.display='none'"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="addMemberForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Prénom</label>
+                            <input type="text" id="prenom" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nom</label>
+                            <input type="text" id="nom" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sexe</label>
+                            <select id="sexe" class="form-control" required>
+                                <option value="H">Homme</option>
+                                <option value="F">Femme</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" id="telephone" class="form-control" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>E-mail</label>
+                            <input type="email" id="email" class="form-control">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Profession</label>
+                            <input type="text" id="profession" class="form-control" placeholder="Ex: Ingénieur, Commerçant...">
+                        </div>
+                        <div class="form-group">
+                            <label>Rôle</label>
+                            <select id="role" class="form-control" required>
+                                <option value="Membre">Membre</option>
+                                <option value="Secrétaire">Secrétaire</option>
+                                <option value="Trésorier">Trésorier</option>
+                                <option value="Président">Président</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Statut</label>
+                            <select id="statut" class="form-control" required>
+                                <option value="actif">Actif (À jour)</option>
+                                <option value="inactif">Inactif (Retard)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mot de passe</label>
+                            <input type="text" id="password" class="form-control" placeholder="Par défaut" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Adresse</label>
+                            <input type="text" id="adresse" class="form-control" placeholder="Ex: Quartier Kaloum, Conakry" required>
+                        </div>
+                    </div>
+                    <div
+                        style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 1rem; border-top: 1px solid #E5E7EB; padding-top: 1.5rem;">
+                        <button type="button" class="btn-primary"
+                            style="background: white; color: var(--text-main); border: 1px solid #D1D5DB; box-shadow: none; width: auto; margin-top: 0;"
+                            onclick="document.getElementById('addMemberModal').style.display='none'">Annuler</button>
+                        <button type="submit" id="modalSubmitBtn" class="btn-primary"
+                            style="width: auto; margin-top: 0;">Ajouter le membre</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOIR PROFIL -->
+    <div id="viewProfileModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-regular fa-id-card"></i> Profil du Membre</h2>
+                <button class="close-btn" onclick="document.getElementById('viewProfileModal').style.display='none'"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <div id="viewAvatar" class="member-avatar"
+                    style="margin: 0 auto 1rem auto; width: 60px; height: 60px; font-size: 1.5rem;"></div>
+                <h3 id="viewName" style="margin-bottom: 0.5rem; color: var(--text-main);"></h3>
+                <div id="viewStatus" style="margin-bottom: 1.5rem;"></div>
+
+                <div
+                    style="text-align: left; background: #F9FAFB; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid #E5E7EB;">
+                    <p style="margin-bottom: 0.75rem;"><strong><i class="fa-solid fa-phone"
+                                style="width: 25px; color: var(--text-muted);"></i></strong> <span
+                            id="viewPhone"></span></p>
+                    <p style="margin-bottom: 0.75rem;"><strong><i class="fa-solid fa-envelope"
+                                style="width: 25px; color: var(--text-muted);"></i></strong> <span
+                            id="viewEmail"></span></p>
+                    <p style="margin-bottom: 0.75rem;"><strong><i class="fa-solid fa-briefcase"
+                                style="width: 25px; color: var(--text-muted);"></i></strong> <span
+                            id="viewProfession"></span></p>
+                    <p style="margin-bottom: 0.75rem;"><strong><i class="fa-solid fa-location-dot"
+                                style="width: 25px; color: var(--text-muted);"></i></strong> <span
+                            id="viewAddress"></span></p>
+                    <p style="margin-bottom: 0;"><strong><i class="fa-solid fa-venus-mars"
+                                style="width: 25px; color: var(--text-muted);"></i></strong> <span id="viewSexe"></span>
+                    </p>
+                </div>
+
+                <button type="button" class="btn-primary" style="margin-top: 1.5rem;"
+                    onclick="document.getElementById('viewProfileModal').style.display='none'">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/membres_v2.js"></script>
+</body>
+
+</html>

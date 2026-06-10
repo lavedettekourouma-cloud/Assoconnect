@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Espace - Gestion Association</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+    <style>
+        .profile-details p {
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+        .profile-details strong {
+            color: var(--text-color);
+            display: inline-block;
+            width: 120px;
+        }
+        .status-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .status-actif { background: var(--success-bg); color: var(--success-color); }
+        .status-inactif { background: var(--danger-bg); color: var(--danger-color); }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- BARRE LATÉRALE (SIDEBAR) SIMPLIFIÉE -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-users"></i>
+                <span>AssoConnect</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="mon_profil.html" class="active"><i class="fa-solid fa-user"></i> Mon Espace</a></li>
+                <li><a href="messagerie.html"><i class="fa-solid fa-comments"></i> Messagerie</a></li>
+                <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+            </ul>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- EN-TÊTE (HEADER) -->
+            <header class="top-header">
+                <div class="header-search" style="visibility: hidden;">
+                    <!-- Masqué pour l'espace membre simple -->
+                </div>
+                <div class="header-user">
+                    <div class="user-profile">
+                        <div class="user-avatar" id="headerAvatar">M</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;" id="headerName">Membre</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Membre</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ZONE DE CONTENU -->
+            <div class="content-wrapper">
+                <h1 class="page-title">Mon Espace Personnel</h1>
+
+                <div class="dashboard-grid" style="grid-template-columns: 1fr 2fr;">
+                    <!-- Profil Utilisateur -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title"><i class="fa-solid fa-address-card"></i> Mes Informations</h2>
+                            <button class="btn btn-primary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;" onclick="ouvrirModalEdit()"><i class="fa-solid fa-pen"></i> Modifier</button>
+                        </div>
+                        <div class="panel-content profile-details" id="profil-container">
+                            <div style="text-align: center; color: var(--text-muted); padding: 1rem;">Chargement du profil...</div>
+                        </div>
+                    </div>
+
+                    <!-- Historique Cotisations -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title"><i class="fa-solid fa-file-invoice-dollar"></i> Mes Cotisations</h2>
+                        </div>
+                        <div class="panel-content" style="overflow-x: auto; padding: 0;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Montant</th>
+                                        <th>Mois / Année</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cotisations-tbody">
+                                    <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Chargement...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actualités & Événements -->
+                <div class="dashboard-grid" style="margin-top: 1.5rem; grid-template-columns: 2fr 1fr;">
+                    <!-- Mur d'Actualités -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title"><i class="fa-solid fa-bullhorn"></i> Mur d'Actualités</h2>
+                        </div>
+                        <div class="panel-content" id="actualites-container" style="max-height: 400px; overflow-y: auto;">
+                            <div style="text-align: center; color: var(--text-muted); padding: 1rem;">Chargement des actualités...</div>
+                        </div>
+                    </div>
+
+                    <!-- Événements à venir -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title"><i class="fa-solid fa-calendar-days"></i> Événements à venir</h2>
+                        </div>
+                        <div class="panel-content" id="events-container">
+                            <div style="text-align: center; color: var(--text-muted); padding: 1rem;">Chargement des événements...</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL ÉDITION PROFIL -->
+    <div id="editProfilModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Modifier mon profil</h2>
+                <span class="close-modal" onclick="fermerModalEdit()">&times;</span>
+            </div>
+            <form id="editProfilForm">
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTelephone">Téléphone</label>
+                    <input type="text" id="editTelephone" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAdresse">Adresse</label>
+                    <input type="text" id="editAdresse">
+                </div>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--border-color);">
+                <div class="form-group">
+                    <label for="editPassword">Nouveau mot de passe <small style="color: var(--text-muted);">(Laissez vide pour ne pas changer)</small></label>
+                    <input type="password" id="editPassword" placeholder="••••••••">
+                </div>
+                <div class="form-actions" style="margin-top: 1.5rem; text-align: right;">
+                    <button type="button" class="btn btn-secondary" onclick="fermerModalEdit()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/mon_profil.js"></script>
+</body>
+
+</html>

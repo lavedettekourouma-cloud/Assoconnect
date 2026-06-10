@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique - AssoConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+    <style>
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: var(--border-color);
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            margin-left: -1px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 100%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 12px;
+            background-color: white;
+            border: 4px solid var(--primary-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .timeline-content {
+            padding: 1rem 1.5rem;
+            background-color: var(--panel-bg);
+            position: relative;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .timeline-title {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+        .timeline-details {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- BARRE LATÉRALE -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-users"></i>
+                <span>AssoConnect</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i> Tableau de bord</a></li>
+                <li><a href="membres.html"><i class="fa-solid fa-user-group"></i> Membres</a></li>
+                <li><a href="cotisations.html"><i class="fa-solid fa-hand-holding-dollar"></i> Cotisations</a></li>
+                <li><a href="finances.html"><i class="fa-solid fa-wallet"></i> Finances</a></li>
+                <li><a href="evenements.html"><i class="fa-solid fa-calendar-days"></i> Événements</a></li>
+                <li><a href="reunions.html"><i class="fa-solid fa-handshake"></i> Réunions</a></li>
+                <li><a href="documents.html"><i class="fa-solid fa-folder-open"></i> Documents</a></li>
+                <li><a href="messagerie.html"><i class="fa-solid fa-comments"></i> Messagerie</a></li>
+                <li><a href="historique.html" class="active"><i class="fa-solid fa-clock-rotate-left"></i> Historique</a></li>
+                <li><a href="apropos.html"><i class="fa-solid fa-circle-info"></i> À propos</a></li>
+                <li><a href="parametres.html" style="margin-top: 2rem;"><i class="fa-solid fa-gear"></i> Paramètres</a></li>
+                <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+            </ul>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search"></div>
+                <div class="header-user">
+                    <div class="user-profile">
+                        <div class="user-avatar" id="headerAvatar">U</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;" id="headerName">Utilisateur</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1 class="page-title">Historique des Activités (Journaux)</h1>
+                    <button class="btn btn-primary" onclick="loadHistorique()"><i class="fa-solid fa-rotate-right"></i> Actualiser</button>
+                </div>
+
+                <div class="timeline" id="timelineContainer">
+                    <div style="text-align: center; color: var(--text-muted); padding: 2rem;">Chargement...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function loadHistorique() {
+            const container = document.getElementById('timelineContainer');
+            container.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 2rem;">Chargement...</div>';
+            
+            try {
+                const response = await fetch('/api/journaux');
+                const journaux = await response.json();
+                
+                if (journaux.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 2rem;">Aucune activité enregistrée.</div>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                journaux.forEach(j => {
+                    const dateObj = new Date(j.date);
+                    const dateStr = dateObj.toLocaleDateString('fr-FR') + ' à ' + dateObj.toLocaleTimeString('fr-FR');
+                    
+                    const item = document.createElement('div');
+                    item.className = 'timeline-item';
+                    item.innerHTML = `
+                        <div class="timeline-content">
+                            <div class="timeline-date"><i class="fa-regular fa-clock"></i> ${dateStr}</div>
+                            <div class="timeline-title">${j.action}</div>
+                            <div class="timeline-details">${j.details || ''}</div>
+                        </div>
+                    `;
+                    container.appendChild(item);
+                });
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = '<div style="text-align: center; color: var(--danger-color); padding: 2rem;">Erreur de chargement de l\'historique.</div>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadHistorique);
+    </script>
+</body>
+</html>

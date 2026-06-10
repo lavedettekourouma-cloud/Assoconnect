@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - Gestion Association</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- BARRE LATÉRALE (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-users"></i>
+                <span>AssoConnect</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="active"><i class="fa-solid fa-chart-pie"></i> Tableau de bord</a></li>
+                <li><a href="membres.html"><i class="fa-solid fa-user-group"></i> Membres</a></li>
+                <li><a href="cotisations.html"><i class="fa-solid fa-hand-holding-dollar"></i> Cotisations</a></li>
+                <li><a href="finances.html"><i class="fa-solid fa-wallet"></i> Finances</a></li>
+                <li><a href="evenements.html"><i class="fa-solid fa-calendar-days"></i> Événements</a></li>
+                <li><a href="reunions.html"><i class="fa-solid fa-handshake"></i> Réunions</a></li>
+                <li><a href="documents.html"><i class="fa-solid fa-folder-open"></i> Documents</a></li>
+                <li><a href="messagerie.html"><i class="fa-solid fa-comments"></i> Messagerie</a></li>
+                <li><a href="apropos.html"><i class="fa-solid fa-circle-info"></i> À propos</a></li>
+                <li><a href="parametres.html" style="margin-top: 2rem;"><i class="fa-solid fa-gear"></i> Paramètres</a></li>
+                <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+            </ul>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- EN-TÊTE (HEADER) -->
+            <header class="top-header">
+                <div class="header-search">
+                    <input type="text" placeholder="Rechercher un membre, un événement...">
+                </div>
+                <div class="header-user">
+                    <div class="notification-bell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">Admin</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Président</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ZONE DE CONTENU -->
+            <div class="content-wrapper">
+                <h1 class="page-title">Aperçu de l'Association</h1>
+
+                <!-- CARTES DE STATISTIQUES (KPIs) -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Membres Totaux</h3>
+                            <p id="kpi-total-members">128</p>
+                            <span id="kpi-active-members" class="stat-subtext">115 actifs / 13 inactifs</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green"><i class="fa-solid fa-piggy-bank"></i></div>
+                        <div class="stat-info">
+                            <h3>Solde Actuel</h3>
+                            <p id="kpi-solde">0 GNF</p>
+                            <span class="stat-subtext"><i class="fa-solid fa-arrow-trend-up"></i> Temps réel</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-orange"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                        <div class="stat-info">
+                            <h3>Cotisations Reçues</h3>
+                            <p id="kpi-cotisations">0 GNF</p>
+                            <span class="stat-subtext" style="color: var(--text-muted);" id="kpi-cotisations-sub">Encaissé ce mois</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-red"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div class="stat-info">
+                            <h3>Dépenses Totales</h3>
+                            <p id="kpi-depenses-dashboard">0 GNF</p>
+                            <span class="stat-subtext" style="color: var(--danger-color);"><i
+                                    class="fa-solid fa-arrow-trend-down"></i> Sorties validées</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRAPHIQUES -->
+                <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem;">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Répartition des Membres</h2>
+                        </div>
+                        <div class="panel-content" style="height: 300px; display: flex; justify-content: center;">
+                            <canvas id="membersChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Bilan Financier (Simulation)</h2>
+                        </div>
+                        <div class="panel-content" style="height: 300px; display: flex; justify-content: center;">
+                            <canvas id="financeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MUR D'ACTUALITÉS -->
+                <div class="dashboard-grid" style="margin-bottom: 1.5rem;">
+                    <div class="panel" style="grid-column: 1 / -1;">
+                        <div class="panel-header">
+                            <h2 class="panel-title"><i class="fa-solid fa-bullhorn"></i> Mur d'Actualités</h2>
+                        </div>
+                        <div class="panel-content">
+                            <!-- Formulaire (Admin Only) -->
+                            <form id="form-actualite" style="margin-bottom: 1.5rem; background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                                <input type="text" id="actu-titre" placeholder="Titre de l'annonce" required style="width: 100%; margin-bottom: 0.5rem; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px;">
+                                <textarea id="actu-contenu" placeholder="Votre message..." required style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; resize: vertical; min-height: 80px;"></textarea>
+                                <div style="text-align: right; margin-top: 0.5rem;">
+                                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Publier</button>
+                                </div>
+                            </form>
+                            <!-- Fil d'actualité -->
+                            <div id="actualites-container">
+                                <div style="text-align: center; color: var(--text-muted); padding: 1rem;">Chargement des actualités...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTIONS DU BAS -->
+                <div class="dashboard-grid">
+
+                    <!-- Événements à venir -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Événements à venir</h2>
+                            <a href="#" class="btn-link">Voir tout</a>
+                        </div>
+                        <div class="panel-content" id="events-container">
+                            <div style="text-align: center; color: var(--text-muted); padding: 1rem;">Chargement des événements...</div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications & Alertes -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Notifications Importantes</h2>
+                            <button class="btn-link" onclick="clearNotifications()"
+                                style="background:none; border:none; cursor:pointer;">Marquer comme lu</button>
+                        </div>
+                        <div class="panel-content" id="notifications-container">
+                            <div style="text-align: center; color: var(--text-muted); padding: 1rem;">Chargement des notifications...</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

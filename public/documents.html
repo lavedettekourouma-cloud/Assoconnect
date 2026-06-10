@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - AssoConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .type-icon { font-size: 1.5rem; color: var(--danger-color); }
+        .type-icon.word { color: #2B579A; }
+        .type-icon.excel { color: #217346; }
+        .type-icon.image { color: var(--secondary-color); }
+    </style>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- BARRE LATÉRALE -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-users"></i>
+                <span>AssoConnect</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i> Tableau de bord</a></li>
+                <li><a href="membres.html"><i class="fa-solid fa-user-group"></i> Membres</a></li>
+                <li><a href="cotisations.html"><i class="fa-solid fa-hand-holding-dollar"></i> Cotisations</a></li>
+                <li><a href="finances.html"><i class="fa-solid fa-wallet"></i> Finances</a></li>
+                <li><a href="evenements.html"><i class="fa-solid fa-calendar-days"></i> Événements</a></li>
+                <li><a href="reunions.html"><i class="fa-solid fa-handshake"></i> Réunions</a></li>
+                <li><a href="documents.html" class="active"><i class="fa-solid fa-folder-open"></i> Documents</a></li>
+                <li><a href="messagerie.html"><i class="fa-solid fa-comments"></i> Messagerie</a></li>
+                <li><a href="apropos.html"><i class="fa-solid fa-circle-info"></i> À propos</a></li>
+                <li><a href="parametres.html" style="margin-top: 2rem;"><i class="fa-solid fa-gear"></i> Paramètres</a></li>
+                <li><a href="login.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+            </ul>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <input type="text" placeholder="Rechercher un document...">
+                </div>
+                <div class="header-user">
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h1 class="page-title">Bibliothèque de Documents</h1>
+                    <button class="btn-primary admin-only" onclick="openModal()" style="width: auto; margin-top: 0;">
+                        <i class="fa-solid fa-upload"></i> Ajouter un document
+                    </button>
+                </div>
+
+                <!-- TABLEAU DES DOCUMENTS -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Titre du Document</th>
+                                <th>Catégorie</th>
+                                <th>Taille</th>
+                                <th>Date d'ajout</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentsTableBody">
+                            <!-- Rempli par JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL AJOUT DOCUMENT -->
+    <div class="modal-overlay" id="documentModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-file-arrow-up"></i> Uploader un Document</h2>
+                <button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="documentForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="titre">Titre du document *</label>
+                        <input type="text" id="titre" name="titre" class="form-control" placeholder="Ex: Statuts de l'Association 2026" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="categorie">Catégorie *</label>
+                        <select id="categorie" name="categorie" class="form-control" required>
+                            <option value="" disabled selected>Choisir une catégorie...</option>
+                            <option value="PV de Réunion">PV de Réunion / AG</option>
+                            <option value="Rapport Financier">Rapport Financier</option>
+                            <option value="Statuts et Règlements">Statuts et Règlements</option>
+                            <option value="Contrats">Contrats / Factures</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description (Optionnel)</label>
+                        <textarea id="description" name="description" class="form-control" rows="2" placeholder="Brève description du contenu..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fichier">Fichier (PDF, Word, Images...) *</label>
+                        <input type="file" id="fichier" name="fichier" class="form-control" style="padding: 0.5rem;" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submitBtn">Enregistrer et Uploader</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/documents.js"></script>
+</body>
+</html>

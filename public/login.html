@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - AssoConnect</title>
+    <!-- On lie le style existant -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card" style="max-width: 450px;">
+
+            <!-- En-tête du formulaire -->
+            <div class="auth-header" style="background-color: #111827;">
+                <i class="fa-solid fa-right-to-bracket" style="color: var(--primary-color);"></i>
+                <h1>Bon retour !</h1>
+                <p>Connectez-vous pour accéder au tableau de bord.</p>
+            </div>
+
+            <!-- Corps du formulaire -->
+            <div class="auth-body">
+                <form id="loginForm">
+
+                    <div class="form-grid" style="grid-template-columns: 1fr;">
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Adresse E-mail</label>
+                            <div style="position: relative;">
+                                <i class="fa-solid fa-envelope"
+                                    style="position: absolute; left: 15px; top: 15px; color: #9CA3AF;"></i>
+                                <input type="email" id="email" class="form-control" placeholder="admin@exemple.com"
+                                    style="padding-left: 2.5rem;" required>
+                            </div>
+                        </div>
+
+                        <!-- Mot de passe -->
+                        <div class="form-group">
+                            <div style="display: flex; justify-content: space-between;">
+                                <label for="password">Mot de passe</label>
+                                <a href="#"
+                                    style="font-size: 0.8rem; color: var(--primary-color); text-decoration: none;">Mot
+                                    de passe oublié ?</a>
+                            </div>
+                            <div style="position: relative;">
+                                <i class="fa-solid fa-lock"
+                                    style="position: absolute; left: 15px; top: 15px; color: #9CA3AF;"></i>
+                                <input type="password" id="password" class="form-control" placeholder="••••••••"
+                                    style="padding-left: 2.5rem; padding-right: 2.5rem;" required>
+                                <i class="fa-solid fa-eye toggle-password" style="position: absolute; right: 15px; top: 15px; cursor: pointer; color: #9CA3AF;"></i>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top: 1.5rem;">
+                        Se connecter
+                    </button>
+
+                </form>
+
+                <div class="auth-footer">
+                    Pas encore membre ? <a href="inscription.html">Inscrivez-vous</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>
